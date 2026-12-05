@@ -5,6 +5,7 @@ import org.jspecify.annotations.Nullable;
 import tn.esprit.autoloc.DTO.ReservationResponseDto;
 import tn.esprit.autoloc.Entities.reservation;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
@@ -28,4 +29,7 @@ public interface IReservationService {
     List<ReservationResponseDto> recupererToutesLesReservations();
 
     List<ReservationResponseDto> recupererReservationsParClient(long idClient);
+
+    List<reservation> getDebutApres(LocalDate date);
+    List<reservation> getFinAvant(LocalDate date);
 }

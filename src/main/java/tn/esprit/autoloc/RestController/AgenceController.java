@@ -62,4 +62,13 @@ public class AgenceController {
                 ? ResponseEntity.notFound().build()
                 : ResponseEntity.ok(agence);
     }
+    @GetMapping("/ville")
+    public List<agence> getByVille(@RequestParam String ville) {
+        return agenceService.getByVille(ville);
+    }
+    @GetMapping("/nom-termine")
+    public List<agence> getByNomEndingWith(@RequestParam String fin) {
+        return agenceService.getByNomEndingWith(fin);
+    }
+
 }

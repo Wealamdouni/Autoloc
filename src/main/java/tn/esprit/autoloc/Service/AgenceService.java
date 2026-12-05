@@ -32,4 +32,14 @@ public class AgenceService implements tn.esprit.autoloc.Service.IAgenceService {
         return null;
     }
 
+    @Override
+    public List<agence> getByVille(String ville) {
+        return agenceRepo.findByVille(ville);
+    }
+
+    @Override
+    public List<agence> getByNomEndingWith(String fin) {
+        return agenceRepo.findByNomEndingWith(fin);
+    }
+
 }

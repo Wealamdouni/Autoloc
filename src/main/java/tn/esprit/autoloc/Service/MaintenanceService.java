@@ -6,6 +6,8 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.maintenance;
 import tn.esprit.autoloc.Repositories.maintenanceRepository;
+
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -29,5 +31,10 @@ public class MaintenanceService implements tn.esprit.autoloc.Service.IMaintenanc
     @Override
     public @Nullable maintenance modifierMaintenance(maintenance maintenance) {
         return null;
+    }
+
+    @Override
+    public List<maintenance> getFinEntre(LocalDate debut, LocalDate fin) {
+        return maintenanceRepo.findByDateFinBetween(debut, fin);
     }
 }

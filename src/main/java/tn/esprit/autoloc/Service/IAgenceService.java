@@ -14,4 +14,7 @@ public interface IAgenceService {
     agence recupererAgenceByid(long idAgence);
 
     @Nullable agence modifierAgence(agence agence);
+
+    List<agence> getByVille(String ville);
+    List<agence> getByNomEndingWith(String fin);
 }

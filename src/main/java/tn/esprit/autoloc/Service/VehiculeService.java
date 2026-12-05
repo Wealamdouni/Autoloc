@@ -9,7 +9,10 @@ import tn.esprit.autoloc.Repositories.vehiculeRepository;
 import tn.esprit.autoloc.Repositories.agenceRepository;
 import tn.esprit.autoloc.Repositories.equipementRepository;
 import tn.esprit.autoloc.Entities.equipement;
+import tn.esprit.autoloc.Entities.CategorieVehicule;
+import tn.esprit.autoloc.Entities.StatueVehicule;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -96,5 +99,70 @@ public class VehiculeService implements IVehiculeService {
 
         return vehiculeRepo.save(vehicule);
     }
+
+    @Override
+    public List<Vehicule> getByMarque(String marque) {
+        return vehiculeRepo.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> getByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepo.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> getDisponibles() {
+        return vehiculeRepo.findByStatut(StatueVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getByMarqueContaining(String texte) {
+        return vehiculeRepo.findByMarqueContaining(texte);
+    }
+
+    @Override
+    public List<Vehicule> getByModeleStartingWith(String debut) {
+        return vehiculeRepo.findByModeleStartingWith(debut);
+    }
+
+    @Override
+    public List<Vehicule> getTarifSup100() {
+        return vehiculeRepo.findByTarifJournalierGreaterThan(new BigDecimal("100"));
+    }
+
+    @Override
+    public List<Vehicule> getTarifInf50() {
+        return vehiculeRepo.findByTarifJournalierLessThan(new BigDecimal("50"));
+    }
+
+    @Override
+    public List<Vehicule> getTarifSupEgal80() {
+        return vehiculeRepo.findByTarifJournalierGreaterThanEqual(new BigDecimal("80"));
+    }
+
+    @Override
+    public List<Vehicule> getByMarqueDisponible(String marque) {
+        return vehiculeRepo.findByMarqueAndStatut(marque, StatueVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getSuvOuBerline() {
+        return vehiculeRepo.findByCategorieOrCategorie(CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+
+    @Override
+    public List<Vehicule> getByMarqueTarifInf100(String marque) {
+        return vehiculeRepo.findByMarqueAndTarifJournalierLessThan(marque, new BigDecimal("100"));
+    }
+    @Override
+    public List<Vehicule> getDisponiblesTriesCroissant() {
+        return vehiculeRepo.findByStatutOrderByTarifJournalierAsc(StatueVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getTousTriesDecroissant() {
+        return vehiculeRepo.findAllByOrderByTarifJournalierDesc();
+    }
+
 
 }

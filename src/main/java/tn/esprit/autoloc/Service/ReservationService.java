@@ -10,6 +10,7 @@ import tn.esprit.autoloc.Entities.reservation;
 import tn.esprit.autoloc.Mappers.ReservationMapper;
 import tn.esprit.autoloc.Repositories.reservationRepository;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -69,4 +70,14 @@ public class ReservationService implements IReservationService {
 
         return reservationMapper.toDtoList(reservations);
     }
+    @Override
+    public List<reservation> getDebutApres(LocalDate date) {
+        return reservationRepo.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<reservation> getFinAvant(LocalDate date) {
+        return reservationRepo.findByDateFinBefore(date);
+    }
+
 }

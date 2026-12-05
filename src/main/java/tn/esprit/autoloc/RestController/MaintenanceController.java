@@ -2,6 +2,7 @@
 package tn.esprit.autoloc.RestController;
 
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.Entities.maintenance;
 import tn.esprit.autoloc.Service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -61,5 +63,11 @@ public class MaintenanceController {
         return maintenance == null
                 ? ResponseEntity.notFound().build()
                 : ResponseEntity.ok(maintenance);
+    }
+    @GetMapping("/fin-entre")
+    public List<maintenance> getFinEntre(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.getFinEntre(debut, fin);
     }
 }

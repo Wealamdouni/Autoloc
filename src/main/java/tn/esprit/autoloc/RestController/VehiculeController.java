@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.Entities.CategorieVehicule;
 import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.Service.IVehiculeService;
 
@@ -90,5 +91,66 @@ public class VehiculeController {
 
         return ResponseEntity.ok(
                 VehiculeService.desaffecterEquipement(idVehicule, idEquipement));
+    }
+    @GetMapping("/marque")
+    public List<Vehicule> getByMarque(@RequestParam String marque) {
+        return VehiculeService.getByMarque(marque);
+    }
+
+    @GetMapping("/categorie")
+    public List<Vehicule> getByCategorie(@RequestParam CategorieVehicule categorie) {
+        return VehiculeService.getByCategorie(categorie);
+    }
+
+    @GetMapping("/disponibles")
+    public List<Vehicule> getDisponibles() {
+        return VehiculeService.getDisponibles();
+    }
+
+    @GetMapping("/marque-contient")
+    public List<Vehicule> getByMarqueContaining(@RequestParam String texte) {
+        return VehiculeService.getByMarqueContaining(texte);
+    }
+
+    @GetMapping("/modele-commence")
+    public List<Vehicule> getByModeleStartingWith(@RequestParam String debut) {
+        return VehiculeService.getByModeleStartingWith(debut);
+    }
+    @GetMapping("/tarif-sup-100")
+    public List<Vehicule> getTarifSup100() {
+        return VehiculeService.getTarifSup100();
+    }
+
+    @GetMapping("/tarif-inf-50")
+    public List<Vehicule> getTarifInf50() {
+        return VehiculeService.getTarifInf50();
+    }
+
+    @GetMapping("/tarif-sup-egal-80")
+    public List<Vehicule> getTarifSupEgal80() {
+        return VehiculeService.getTarifSupEgal80();
+    }
+    @GetMapping("/marque-disponible")
+    public List<Vehicule> getByMarqueDisponible(@RequestParam String marque) {
+        return VehiculeService.getByMarqueDisponible(marque);
+    }
+
+    @GetMapping("/suv-ou-berline")
+    public List<Vehicule> getSuvOuBerline() {
+        return VehiculeService.getSuvOuBerline();
+    }
+
+    @GetMapping("/marque-tarif-inf-100")
+    public List<Vehicule> getByMarqueTarifInf100(@RequestParam String marque) {
+        return VehiculeService.getByMarqueTarifInf100(marque);
+    }
+    @GetMapping("/disponibles-tri-croissant")
+    public List<Vehicule> getDisponiblesTriesCroissant() {
+        return VehiculeService.getDisponiblesTriesCroissant();
+    }
+
+    @GetMapping("/tri-tarif-decroissant")
+    public List<Vehicule> getTousTriesDecroissant() {
+        return VehiculeService.getTousTriesDecroissant();
     }
 }
